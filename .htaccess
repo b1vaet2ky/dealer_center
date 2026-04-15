@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Защита includes папки
+RedirectMatch 403 ^/includes/.*$
+
+# ЧПУ (опционально)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^car/([0-9]+)$ car_detail.php?id=$1 [L]
